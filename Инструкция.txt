@@ -1,0 +1,22 @@
+Распакуйте архив в отдельную папку и откройте в ней терминал. Нужен Python 3.10 или новее. В Windows вместо python можно использовать py -3.
+
+Проверка одного продления
+python payment_guard.py create 184
+python payment_guard.py expire 184 1
+python payment_guard.py expire 184 1
+python payment_guard.py expire 184 2
+
+Ожидаемый результат по порядку — создание брони, решение renew, пропуск повтора ignored, сигнал notify_manager. Повторный вызов для второй ссылки вернёт ignored.
+
+Проверка банковского перевода
+python payment_guard.py create 185
+python payment_guard.py paid 185
+python payment_guard.py expire 185 1
+
+Результат paid означает, что новую ссылку отправлять не нужно. Для следующего опыта выберите другие номера брони. Состояние сохраняется в demo.sqlite.
+
+Шаблон работает локально. Он записывает решения в базу. Интеграцию с банком, вашим сервисом брони и мессенджером подключайте отдельно по README.md.
+
+Исходники https://github.com/Kavilucky/ep95-payment-link-bridge
+Канал @ByteAutomate_AI
+Настройка под ключ @konstantin_100
